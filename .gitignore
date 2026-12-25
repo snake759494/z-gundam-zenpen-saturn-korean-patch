@@ -1,0 +1,16 @@
+*.bin
+*.BIN
+*.cue
+*.iso
+*.chd
+*.exe
+*.dll
+*.zip
+*.7z
+*.xdelta
+*.npy
+*.pkl
+rom/
+work/
+__pycache__/
+*.pyc
