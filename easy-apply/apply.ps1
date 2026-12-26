@@ -1,5 +1,5 @@
 ﻿#requires -version 3
-# Z건담 전편 제타의 고동 (SS) 한글패치 v1.0 적용 엔진
+# Z건담 전편 제타의 고동 (SS) 한글패치 v1.1 적용 엔진
 # 이 스크립트는 "한글패치 적용하기.bat" 이 자동으로 실행합니다.
 # (직접 실행하려면 원본 Track 1 .bin 을 인자로 넘기거나 같은 폴더에 두세요.)
 
@@ -7,15 +7,15 @@ $ErrorActionPreference = 'Stop'
 
 $root   = $PSScriptRoot
 $xdelta = Join-Path $root 'xdelta.exe'
-$patch  = Join-Path $root 'z-gundam-zenpen-ss-korean-v1.0.xdelta'
+$patch  = Join-Path $root 'z-gundam-zenpen-ss-korean-v1.1.xdelta'
 
 $T1NAME  = 'Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 1).bin'
 $OUTNAME = 'Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Korean) (Track 1).bin'
 $CUENAME = 'Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Korean).cue'
 
 $EXP_SRC   = 'b6aed7459dd0d131b9212559b6afac31da8fd517451e92d5c66ce822e7532ce1'
-$EXP_OUT   = '8874148810ebe1742f069c920d0d629888247b8f7af0c15ae2d8a522ebdb79db'
-$EXP_PATCH = '19dc50fd0b97a9f4445c0abb75aefbedae0263e6d5f57a461591345bb63e060c'
+$EXP_OUT   = 'ea12f5612ec8687a0c05732812b596f506605a3bd5d7b71e84d16ec5873bc683'
+$EXP_PATCH = 'dd3c77011557562398d46810a926206c5fe96da5a3ee8356f133f9940d2e13a7'
 $EXP_TRK2  = '788d504717af28feeffe45dd25f5d2277d7306a8cb422b0d1bb6b15062754435'
 $EXP_TRK3  = '7c7cb8744ae8f425b741b055150f7527e6883dcf42c9bc6386e0b1d41e100372'
 
@@ -36,12 +36,12 @@ function Fail([string]$msg) {
 try {
     Write-Host ''
     Write-Host '============================================================'
-    Write-Host '   Z건담 전편 제타의 고동 (SS) 한글패치 v1.0'
+    Write-Host '   Z건담 전편 제타의 고동 (SS) 한글패치 v1.1'
     Write-Host '============================================================'
     Write-Host ''
 
     if (-not (Test-Path -LiteralPath $xdelta)) { Fail "xdelta.exe 가 없습니다. 압축을 푼 폴더의 파일을 모두 한곳에 두세요." }
-    if (-not (Test-Path -LiteralPath $patch))  { Fail "z-gundam-zenpen-ss-korean-v1.0.xdelta 가 없습니다." }
+    if (-not (Test-Path -LiteralPath $patch))  { Fail "z-gundam-zenpen-ss-korean-v1.1.xdelta 가 없습니다." }
 
     # --- 원본 Track 1 찾기: 드래그앤드롭 인자 > 스크립트 폴더 > 현재 폴더 ---
     $src = $null

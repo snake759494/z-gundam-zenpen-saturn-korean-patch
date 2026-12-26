@@ -1,0 +1,6 @@
+dd3c77011557562398d46810a926206c5fe96da5a3ee8356f133f9940d2e13a7  z-gundam-zenpen-ss-korean-v1.1.xdelta
+d977ea93569ce0a7bcc27d4961472d1762d4dfca3dfdddb3f922ad10e8d0afcb  z-gundam-zenpen-ss-korean-v1.1-easy-apply.zip
+b6aed7459dd0d131b9212559b6afac31da8fd517451e92d5c66ce822e7532ce1  원본 Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 1).bin
+788d504717af28feeffe45dd25f5d2277d7306a8cb422b0d1bb6b15062754435  원본 Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 2).bin
+7c7cb8744ae8f425b741b055150f7527e6883dcf42c9bc6386e0b1d41e100372  원본 Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 3).bin
+ea12f5612ec8687a0c05732812b596f506605a3bd5d7b71e84d16ec5873bc683  결과 Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Korean) (Track 1).bin

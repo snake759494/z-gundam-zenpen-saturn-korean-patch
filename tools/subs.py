@@ -15,4 +15,4 @@ def extra():
 def patch(N,U,s):
     import struct
     d=bytearray(N['0.BIN']); o=0x69c; assert struct.unpack_from('>I',d,o)[0]==0x060155b0
-    struct.pack_into('>I',d,o,s['voicehook']); N['0.BIN']=bytes(d)
+    struct.pack_into('>I',d,o,s['voicehook']); assert struct.unpack_from('>I',d,0x1438)[0]==0x060140b8; struct.pack_into('>I',d,0x1438,s['vbhook']); N['0.BIN']=bytes(d)

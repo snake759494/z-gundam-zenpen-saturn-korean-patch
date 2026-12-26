@@ -6,7 +6,7 @@
 > **게임 데이터는 이 저장소에 없습니다.** 배포물은 원본 디스크에 적용하는 xdelta 바이너리 패치뿐입니다.
 > 본인이 소유한 디스크에서 직접 추출한 이미지가 필요합니다.
 
-현재 최신 릴리스는 **v1.0** 입니다. 자세한 내용은 [docs/RELEASE_NOTES_v1.0.md](docs/RELEASE_NOTES_v1.0.md)에 있습니다.
+현재 최신 릴리스는 **v1.1** 입니다. 자세한 내용은 [docs/RELEASE_NOTES_v1.1.md](docs/RELEASE_NOTES_v1.1.md)에 있습니다.
 
 ![타이틀](docs/images/01_title.png)
 
@@ -37,7 +37,7 @@
 
 ### 방법 1 — 간편 적용 (Windows, 권장)
 
-1. 릴리스에서 `z-gundam-zenpen-ss-korean-v1.0-easy-apply.zip` 을 받아 압축을 풉니다.
+1. 릴리스에서 `z-gundam-zenpen-ss-korean-v1.1-easy-apply.zip` 을 받아 압축을 풉니다.
 2. 원본 `.bin` 3개를 압축 푼 폴더에 복사합니다.
 3. **`한글패치 적용하기.bat`** 을 더블클릭합니다. 원본 검증 → 패치 → 결과 검증이 자동으로 진행됩니다.
 4. 같은 폴더에 생긴 **`.cue`** 파일을 에뮬레이터에서 엽니다.
@@ -45,7 +45,7 @@
 ### 방법 2 — xdelta 직접 실행
 
 ```bash
-xdelta3 -d -s "Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 1).bin" z-gundam-zenpen-ss-korean-v1.0.xdelta "Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Korean) (Track 1).bin"
+xdelta3 -d -s "Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 1).bin" z-gundam-zenpen-ss-korean-v1.1.xdelta "Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Korean) (Track 1).bin"
 ```
 
 그 다음 아래 내용으로 `.cue` 파일을 만듭니다. Track 2·3 은 원본을 그대로 씁니다.
@@ -99,16 +99,16 @@ FILE "Kidou Senshi Z Gundam - Zenpen Zeta no Kodou (Japan) (Track 3).bin" BINARY
 
 | 알고리즘 | 값 |
 |---|---|
-| MD5 | `f52df1bce674e581c264baa57de053e3` |
-| SHA-1 | `8a62a42f7012a6db03f66d0d68fb47294764908c` |
-| SHA-256 | `8874148810ebe1742f069c920d0d629888247b8f7af0c15ae2d8a522ebdb79db` |
-| CRC32 | `E7186214` |
+| MD5 | `ae89f5e6de4b779293adcc28394217bb` |
+| SHA-1 | `4871834c4b8a5efc1707334c458a465815216fa4` |
+| SHA-256 | `ea12f5612ec8687a0c05732812b596f506605a3bd5d7b71e84d16ec5873bc683` |
+| CRC32 | `C00B7FD1` |
 
-**패치 파일 `z-gundam-zenpen-ss-korean-v1.0.xdelta` — 711,882 바이트 (무압축)**
+**패치 파일 `z-gundam-zenpen-ss-korean-v1.1.xdelta` — 711,962 바이트 (무압축)**
 
 | 알고리즘 | 값 |
 |---|---|
-| SHA-256 | `19dc50fd0b97a9f4445c0abb75aefbedae0263e6d5f57a461591345bb63e060c` |
+| SHA-256 | `dd3c77011557562398d46810a926206c5fe96da5a3ee8356f133f9940d2e13a7` |
 
 ## 직접 빌드하기
 

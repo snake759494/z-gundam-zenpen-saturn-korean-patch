@@ -59,6 +59,10 @@ vcol:
  add #24,r4
  bsr show
  nop
+ mov.l =CUR,r1 ; 자막이 떠 있을 때만 색을 준비
+ mov.l @r1,r0
+ tst r0,r0
+ bt vout
  mov r8,r0
  add #-31,r0
  mov #64,r1
@@ -69,25 +73,26 @@ vcol:
  mov.l r0,@r1
  mov.l =0x47f847f9,r0
  mov.l r0,@(4,r1)
- mov.l =0x25f00ff0,r1
+ mov.l =0x0604d330+0xff0,r1 ; 게임의 팔레트 사본도 맞춰 두어 전체 전송 때 지워지지 않게
  mov.l =0xffff8000,r0
  mov.l r0,@r1
+ mov.l =0x25f00ff0,r0
  bra vout
- nop
+ mov.l r0,@(16,r9)
 vcont:
- mov #95,r1
- cmp/ge r1,r8
- bf vout
- mov.l =0x25c00000+LUT,r1 ; 컨티뉴: 스프라이트가 팔레트 전용(형식 1)이라 빈 색 0x7D8 0x7D9 사용
+ mov #4,r1
+ mov r8,r0
+ add #-95,r0
+ cmp/hs r1,r0
+ bt vout
+ mov.l =0x25c00000+LUT,r1 ; 컨티뉴(95~98): 스프라이트가 팔레트 전용(형식 1)이라 빈 색 0x7D8 0x7D9 사용
  mov.l =0x000007d9,r0
  mov.l r0,@r1
  mov.l =0x07d807d9,r0
  mov.l r0,@(4,r1)
- mov.l =0x25f00fb0,r1
- mov.l =0xffff8000,r0
- mov.l r0,@r1
+ mov.l =0x25f00fb0,r0
  bra vout
- nop
+ mov.l r0,@(16,r9)
 vidle:
  mov #0,r0
  mov.l r0,@r9
@@ -97,6 +102,27 @@ vout:
  mov.l @r15+,r9
  rts
  mov.l @r15+,r8
+.pool
+.align
+; 수직 귀선 인터럽트에서 게임의 팔레트 전송 직전에 불림. 색 메모리는 여기서만 쓴다
+; (표시 중에 CPU 가 색 메모리에 접근하면 실기에서 배경에 점 노이즈가 생김)
+vbhook:
+ mov.l =ESTATE,r3
+ mov.l @(16,r3),r2
+ tst r2,r2
+ bt vbo
+ mov.l =0x25f80004,r1
+ mov.w @r1,r0
+ tst #8,r0
+ bt vbo
+ mov.l =0xffff8000,r0
+ mov.l r0,@r2
+ mov #0,r0
+ mov.l r0,@(16,r3)
+vbo:
+ mov.l =0x060140b8,r1
+ jmp @r1
+ nop
 .pool
 .align
 ; 타이틀: 로고 부제 스프라이트(주소 7600, 크기 1F20)를 찾으면 바로 아래에 한글 제목
